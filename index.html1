@@ -22,4 +22,5 @@ function listItem(item){const href='https://www.google.com/maps/search/?api=1&qu
 function openCat(key){const d=groups[key];if(!d)return;document.getElementById('panelTitle').textContent=d.title;document.getElementById('panelDesc').textContent=d.desc;let out=d.places?`<div class="places">${d.places.map(placeCard).join('')}</div>`:`<div class="items">${d.items.map(listItem).join('')}</div>`;document.getElementById('panelContent').innerHTML=out;const panel=document.getElementById('panel');panel.classList.add('open');panel.scrollIntoView({behavior:'smooth',block:'start'})}
 async function copyCoord(c){try{await navigator.clipboard.writeText(c);alert('مختصات کپی شد: '+c)}catch(e){alert('کپی خودکار نشد؛ مختصات: '+c)}}
 document.querySelectorAll('.cat').forEach(c=>{c.addEventListener('click',()=>openCat(c.dataset.open));c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openCat(c.dataset.open)}})});document.getElementById('close').addEventListener('click',()=>{document.getElementById('panel').classList.remove('open');document.getElementById('categories').scrollIntoView({behavior:'smooth',block:'start'})});
-</script></body></html>
+</script>
+</body></html>
